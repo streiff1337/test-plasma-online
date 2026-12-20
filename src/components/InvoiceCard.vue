@@ -1,24 +1,22 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Order } from '../domain/order'
-import { paymentLabels, type Scenario } from '../domain/status'
+import { paymentLabels } from '../domain/status'
 import Icon from './Icon.vue'
 
-const { order, scenario, amount } = defineProps<{
+const { order, money } = defineProps<{
   order: Order
-  scenario: Scenario
-  amount: string
+  money: (kopecks: number) => string
 }>()
 
-const invoiceUrl = computed(() => import.meta.env.BASE_URL + order.invoice.url.replace(/^\//, ''))
 const pending = computed(() => order.items.find(item => item.status === 'pending'))
 const isPaid = computed(() => order.paymentStatus === 'paid')
-const isFinal = computed(() => scenario === 'completed')
+const isFinal = computed(() => order.scenario === 'completed')
 </script>
 
 <template>
   <section class="invoice flex flex-col border-line p-4 sm:px-6 sm:py-5" aria-label="Счёт и оплата">
-    <div v-if="scenario === 'received'" class="my-auto">
+    <div v-if="!order.invoice" class="my-auto">
       <h2>Счёт ещё не сформирован</h2>
       <p class="mt-2 text-[.9375rem] text-muted">Цены пока неизвестны. Счёт можно будет скачать, когда поставщики подтвердят цены на подобранные товары.</p>
     </div>
@@ -35,7 +33,7 @@ const isFinal = computed(() => scenario === 'completed')
           <span class="sr-only">Оплата счёта. </span>{{ paymentLabels[order.paymentStatus] }}
         </span>
       </div>
-      <strong class="mt-1 text-[2rem] leading-tight font-semibold tracking-[-.035em] tabular-nums sm:text-[2.125rem]">{{ amount }}</strong>
+      <strong class="mt-1 text-[2rem] leading-tight font-semibold tracking-[-.035em] tabular-nums sm:text-[2.125rem]">{{ money(order.totalKopecks) }}</strong>
       <p v-if="pending" class="mt-1 mb-4 text-sm leading-5 text-muted">
         Без позиции №{{ pending.id }}.<span v-if="!isFinal"> Итог может измениться.</span>
       </p>
@@ -45,7 +43,7 @@ const isFinal = computed(() => scenario === 'completed')
           <p class="mt-0.5 text-[.8125rem] text-muted" :title="order.invoice.note">Учебный, не для оплаты</p>
         </div>
         <a
-          :href="invoiceUrl"
+          :href="order.invoice.url"
           :download="order.invoice.filename"
           :title="`Счёт №${order.invoice.number}`"
           :aria-label="`Скачать счёт №${order.invoice.number} в PDF`"

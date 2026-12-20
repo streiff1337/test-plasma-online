@@ -5,7 +5,7 @@ import type { Scenario } from '../domain/status'
 import PayerDetails from './PayerDetails.vue'
 import ScenarioSelect from './ScenarioSelect.vue'
 
-defineProps<{ order: Order; badge: string }>()
+defineProps<{ order: Order; badge: string; busy: boolean }>()
 const scenario = defineModel<Scenario>({ required: true })
 const compact = ref(false)
 const collapseThreshold = 16
@@ -42,7 +42,7 @@ onUnmounted(() => window.removeEventListener('scroll', updateHeader))
           <span class="size-1.5 rounded-full bg-current"></span>{{ badge }}
         </span>
       </div>
-      <ScenarioSelect v-model="scenario" class="scenario" />
+      <ScenarioSelect v-model="scenario" :busy="busy" class="scenario" />
     </div>
   </header>
 </template>

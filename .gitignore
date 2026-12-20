@@ -1,4 +1,16 @@
-.idea
+.idea/
 node_modules/
 dist/
 *.local
+.env
+.env.*
+!.env.example
+*.log
+
+/backend/vendor/
+/backend/auth.json
+/backend/bootstrap/cache/
+/backend/storage/
+/backend/database/*.sqlite*
+/backend/.phpunit.cache/
+/backend/.phpunit.result.cache

@@ -1,0 +1,19 @@
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	@backend path /api /api/* /up
+	handle @backend {
+		rewrite * /index.php
+		reverse_proxy api:9000 {
+			transport fastcgi {
+				root /var/www/html/public
+				split .php
+			}
+		}
+	}
+
+	handle {
+		root * /srv
+		file_server
+	}
+}

@@ -1,9 +1,9 @@
-import type { Order } from './order'
+import type { Order, PaymentStatus } from './order'
 
 export const paymentLabels = {
   unpaid: 'Не оплачено',
   paid: 'Оплачено',
-} satisfies Record<Order['paymentStatus'], string>
+} satisfies Record<PaymentStatus, string>
 
 export const stages = [
   {

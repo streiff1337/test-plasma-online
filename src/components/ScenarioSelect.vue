@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, useId } from 'vue'
 import { stages, type Scenario } from '../domain/status'
 import Icon from './Icon.vue'
 
+defineProps<{ busy: boolean }>()
 const scenario = defineModel<Scenario>({ required: true })
 const selected = computed(() => stages.findIndex(stage => stage.id === scenario.value))
 const menuId = useId()
@@ -54,10 +55,12 @@ onUnmounted(() => {
       ref="trigger"
       type="button"
       aria-haspopup="menu"
+      :disabled="busy"
+      :aria-busy="busy"
       :aria-label="`Демо-сценарий, ${stages[selected].label}`"
       :aria-expanded="open"
       :aria-controls="menuId"
-      class="flex w-36 items-center justify-between gap-2.5 rounded-lg border bg-white px-3 py-2.5 sm:py-2 transition-colors min-[22rem]:w-40 sm:w-auto"
+      class="flex w-36 disabled:cursor-wait items-center justify-between gap-2.5 rounded-lg border bg-white px-3 py-2.5 sm:py-2 transition-colors min-[22rem]:w-40 sm:w-auto"
       :class="open ? 'border-accent ring-2 ring-accent-soft' : 'border-[#d4d9e0] hover:border-accent active:bg-surface'"
       @click="open ? close() : show()"
       @keydown.down.prevent="show"

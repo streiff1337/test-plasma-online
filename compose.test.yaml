@@ -1,0 +1,31 @@
+name: zveno-tests
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: zveno_test
+      MYSQL_USER: tester
+      MYSQL_PASSWORD: test-only
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1'"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 30s
+
+  tests:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: tests
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_USERNAME: tester
+      DB_PASSWORD: test-only

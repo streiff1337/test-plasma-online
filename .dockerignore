@@ -1,0 +1,12 @@
+.git
+.idea
+.env*
+**/node_modules
+dist
+backend/.env*
+backend/vendor
+backend/auth.json
+backend/bootstrap/cache
+backend/database/*.sqlite*
+backend/storage
+backend/.phpunit*

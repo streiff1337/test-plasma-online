@@ -95,7 +95,7 @@ watch(received, () => {
   resetFilters()
 })
 
-watch([sortedItems, pageSize, received], () => setPage(1))
+watch([query, filter, sort, pageSize, received, resultCount], () => setPage(1))
 </script>
 
 <template>
